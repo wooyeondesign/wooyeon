@@ -131,52 +131,55 @@
   requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
 })();
 
-/* 건물 도면 : 스크롤에 맞춰 연필로 그려진다 (앞으로도 뒤로도, 영상을 돌리듯) */
+/* 연필 그림(건물 도면, 약과, 상자) : 스크롤에 맞춰 그려진다 (앞으로도 뒤로도, 영상을 돌리듯) */
 (() => {
-  const fig = document.querySelector('[data-sketch]');
-  if (!fig) return;
-  const paths = [...fig.querySelectorAll('.sk-all path')];
-  const pencil = fig.querySelector('.sk-pencil');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fig.classList.add('is-drawn'); return; }
-  // 그리는 순서와 속도 : 긴 선은 조금 더 오래, 빗금과 비늘은 빠르게. 앞 선이 끝나기 전에 다음 선이 시작된다
-  let t = 0;
-  const items = paths.map((el) => {
-    const len = el.getTotalLength();
-    const quick = el.closest('.sk--hatch, .sk--scale');
-    const d = Math.pow(len, 0.55) * (quick ? (el.closest('.sk--scale') ? 0.5 : 1.5) : 1);
-    const it = { el, len, t0: t, d };
-    t += d * (quick && el.closest('.sk--scale') ? 0.35 : 0.72);
-    el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
-    return it;
-  });
-  const total = items.length ? items[items.length - 1].t0 + items[items.length - 1].d : 1;
-  let P = 0, S = 0, raf = 0;
+  const figs = [...document.querySelectorAll('[data-sketch]')];
+  if (!figs.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { figs.forEach((f) => f.classList.add('is-drawn')); return; }
   const clamp = (v) => Math.min(1, Math.max(0, v));
-  function frame() {
-    raf = 0;
-    S += (P - S) * 0.09;
-    if (Math.abs(P - S) < 0.0004) S = P;
-    const now = S * total;
-    let tip = null;
-    for (const it of items) {
-      const f = clamp((now - it.t0) / it.d);
-      it.el.style.strokeDashoffset = (it.len * (1 - f)).toFixed(1);
-      if (f > 0 && f < 1) tip = [it, f];
+  figs.forEach((fig) => {
+    const pencil = fig.querySelector('.sk-pencil');
+    // 그리는 순서와 속도 : 긴 선은 조금 더 오래, 빗금과 비늘은 빠르게. 앞 선이 끝나기 전에 다음 선이 시작된다
+    let t = 0;
+    const items = [...fig.querySelectorAll('.sk-all path')].map((el) => {
+      const len = el.getTotalLength();
+      const scale = el.closest('.sk--scale'), quick = scale || el.closest('.sk--hatch');
+      const d = Math.pow(len, 0.55) * (quick ? (scale ? 0.5 : 1.5) : 1);
+      const it = { el, len, t0: t, d };
+      t += d * (scale ? 0.35 : 0.72);
+      el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
+      return it;
+    });
+    const total = items.length ? items[items.length - 1].t0 + items[items.length - 1].d : 1;
+    let P = 0, S = 0, raf = 0;
+    function frame() {
+      raf = 0;
+      S += (P - S) * 0.09;
+      if (Math.abs(P - S) < 0.0004) S = P;
+      const now = S * total;
+      let tip = null;
+      for (const it of items) {
+        const f = clamp((now - it.t0) / it.d);
+        it.el.style.strokeDashoffset = (it.len * (1 - f)).toFixed(1);
+        if (f > 0 && f < 1) tip = [it, f];
+      }
+      if (pencil) {
+        if (tip && S > 0.002 && S < 0.998) {
+          const pt = tip[0].el.getPointAtLength(tip[0].len * tip[1]);
+          pencil.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+          pencil.style.opacity = 1;
+        } else pencil.style.opacity = 0;
+      }
+      if (S !== P) raf = requestAnimationFrame(frame);
     }
-    if (tip && S > 0.002 && S < 0.998) {
-      const pt = tip[0].el.getPointAtLength(tip[0].len * tip[1]);
-      pencil.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-      pencil.style.opacity = 1;
-    } else pencil.style.opacity = 0;
-    if (S !== P) raf = requestAnimationFrame(frame);
-  }
-  function onScroll() {
-    const r = fig.getBoundingClientRect(), vh = innerHeight;
-    const from = vh * 0.9, to = Math.min(vh * 0.14, vh - r.height - 40);
-    P = clamp((from - r.top) / (from - to));
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+    function onScroll() {
+      const r = fig.getBoundingClientRect(), vh = innerHeight;
+      const from = vh * 0.9, to = Math.max(vh * 0.14, Math.min(vh * 0.45, vh - r.height - 40));
+      P = clamp((from - r.top) / (from - to));
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  });
 })();

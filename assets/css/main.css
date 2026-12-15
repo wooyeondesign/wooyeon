@@ -790,3 +790,30 @@ body { letter-spacing: -.01em; }
 .sketch .sk--scale { opacity: .5; }
 .sketch .sk-pencil { opacity: 0; transition: opacity .3s; }
 .sketch.is-drawn .sk-pencil { display: none; }
+
+/* ── 7차 ── 공정 사진 : 흑백에서 한 장씩 색이 돈다 */
+.steps img { filter: grayscale(1) brightness(.82); transition: filter 1.7s var(--ease); }
+.steps span { opacity: .35; transition: opacity 1.2s var(--ease); }
+.steps.is-in img { filter: none; }
+.steps.is-in span { opacity: 1; }
+.steps li:nth-child(1) img, .steps li:nth-child(1) span { transition-delay: .5s; }
+.steps li:nth-child(2) img, .steps li:nth-child(2) span { transition-delay: 1.2s; }
+.steps li:nth-child(3) img, .steps li:nth-child(3) span { transition-delay: 1.9s; }
+.steps li:nth-child(4) img, .steps li:nth-child(4) span { transition-delay: 2.6s; }
+.steps li:nth-child(5) img, .steps li:nth-child(5) span { transition-delay: 3.3s; }
+.steps li:nth-child(6) img, .steps li:nth-child(6) span { transition-delay: 4s; }
+@media (prefers-reduced-motion: reduce) { .steps img { filter: none; transition: none; } .steps span { opacity: 1; } }
+
+/* 기업 선물 : 흐린 배경 사진 대신 연필로 그린 약과 한 알 */
+.sketch--light { color: #d9d5cc; }
+.bond__sketch { position: absolute; right: 0; top: 50%; transform: translateY(-50%) !important; width: min(38vw, 520px); margin: 0; pointer-events: none; }
+.bond__inner > :not(.bond__sketch) { position: relative; z-index: 1; }
+.inq__sketch { margin: clamp(28px, 5vh, 56px) 0 0; max-width: 420px; }
+@media (max-width: 900px) {
+  .bond__sketch { position: static; transform: none !important; width: 64%; margin: 0 0 28px auto; }
+  .inq__sketch { max-width: 320px; }
+}
+.bond__sketch { top: 0; transform: none !important; width: min(27vw, 390px); }
+@media (max-width: 900px) { .bond__sketch { width: 62%; margin: 0 0 32px auto; } }
+/* 버튼 속 가로줄도 없앤다 */
+.btn i, .btn:hover i { display: none; }
