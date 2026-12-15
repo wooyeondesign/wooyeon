@@ -13,6 +13,7 @@
   const stage = hero.querySelector('.hero__stage');
   const ygs = [...hero.querySelectorAll('.yg')];
   const fts = [...hero.querySelectorAll('.ft')];
+  const mos = [...hero.querySelectorAll('.mo')];
   const slots = [...hero.querySelectorAll('.hero__slots li')];
   const inks = ['far', 'mid', 'near'].map((n) => hero.querySelector('.ink--' + n));
   const intro = hero.querySelector('.hero__intro');
@@ -23,12 +24,12 @@
   const N = ygs.length;
 
   const T = {
-    P0: 0.07, P1: 0.86,          // 맛 구간의 시작과 끝
+    P0: 0.04, P1: 0.86,          // 맛 구간의 시작과 끝
     rise: 0.42,                  // 구간 안에서 떠오르는 데 쓰는 비율
     exitAt: 0.8, exitLen: 0.32,  // 위쪽 자리로 물러나는 시점과 길이
     outroAt: 0.885, outroLen: 0.075,
     smooth: 0.12,               // 낮을수록 느긋하게 따라온다
-    wait: 1500, play: 21000,     // 시작 전 머무는 시간, 전체 재생 시간(ms)
+    wait: 1100, play: 26000,     // 시작 전 머무는 시간, 전체 재생 시간(ms)
   };
   const seg = (T.P1 - T.P0) / N;
 
@@ -104,6 +105,7 @@
     if (now !== active) {
       active = now;
       fts.forEach((f, i) => f.classList.toggle('is-on', i === now));
+      mos.forEach((m, i) => m.classList.toggle('is-on', i === now));
       if (now >= 0) bloom.style.setProperty('--tint', fts[now].dataset.color);
     }
     bloom.style.opacity = (glow * 0.09).toFixed(3);

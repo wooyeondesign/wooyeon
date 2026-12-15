@@ -835,3 +835,86 @@ body { letter-spacing: -.01em; }
 .sketch .sk-note text { font-family: var(--sans); font-size: 10.5px; fill: currentColor; stroke: none; opacity: .7; }
 .sketch.is-drawn .sk-note { opacity: 1; }
 .sketch .sk--crown { opacity: .28; }
+
+/* ══ 9차 ══ */
+/* 줄바꿈 : 한글은 낱말 단위로만 끊는다 */
+body { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 작은 연필 그림 (tools/make-glyphs.py) : 보이는 순간 선이 그려진다 */
+.gl-defs { position: absolute; }
+.gl { display: block; overflow: visible; filter: url(#gl-pencil); }
+.gl path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1); transition-delay: calc(var(--k, 0) * 90ms + var(--d, 0ms)); }
+.is-in .gl path, .is-in > .gl path, .mo.is-on .gl path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .gl path { stroke-dashoffset: 0; transition: none; } }
+
+/* 히어로 : 로고는 빨리 떠오르고 곧바로 상자가 열린다 */
+.is-ready .hero__logo .logo-mark { animation: surface 1.1s var(--slow) .1s forwards; }
+.ft__mood { opacity: 0; transition: opacity .8s var(--ease) .1s; max-width: 15em; line-height: 1.6; top: calc(50% + 24px); }
+.ft.is-on .ft__mood { opacity: 1; }
+.ft__desc { font-size: 14px; line-height: 1.85; width: clamp(220px, 21vw, 300px); }
+.ft__en, .ft__desc { width: clamp(220px, 21vw, 300px); }
+/* 재료 그림 : 떠오른 약과 둘레에 아주 옅게 */
+.hero__motifs { position: absolute; inset: 0; pointer-events: none; color: #6f675c; }
+.mo { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
+.mo.is-on { opacity: .34; }
+.mo .gl { position: absolute; }
+.mo__a { width: calc(var(--ys) * .44); left: calc(50% + var(--ys) * .56); top: calc(42.5% - var(--ys) * .78); transform: rotate(8deg); }
+.mo__b { width: calc(var(--ys) * .34); left: calc(50% - var(--ys) * .94); top: calc(42.5% + var(--ys) * .3); transform: rotate(-12deg); --d: 350ms; }
+.hero.is-static .hero__motifs { display: none; }
+@media (max-width: 900px) {
+  .ft__mood { position: static; max-width: none; font-size: 13px; text-align: center; }
+  .mo__a { width: 24vw; left: auto; right: 3vw; top: calc(50% - var(--ys) * .62); }
+  .mo__b { width: 20vw; left: 3vw; top: calc(50% + var(--ys) * .3); }
+}
+
+/* 만듦새 : 세 약속 옆에 그림 한 점씩 */
+.vows article { position: relative; }
+.vows .gl { position: absolute; right: clamp(8px, 2vw, 32px); top: clamp(24px, 3.4vh, 40px); width: clamp(56px, 5.4vw, 84px); color: rgba(247, 245, 240, .42); }
+.vows h3 { padding-right: clamp(64px, 6vw, 96px); }
+@media (max-width: 900px) { .vows .gl { right: 0; top: 30px; width: 64px; } }
+
+/* 보자기 포장 : 밝은 배경이라 글자는 먹색, 어둡게 덮지 않는다 */
+.dress__full--b::after { display: none; }
+.dress__full--b img { object-position: 50% 50%; }
+.dress__full--b .dress__over--low { color: var(--ink); }
+.dress__full--b .dress__over--low small { color: var(--ink-2); }
+
+/* 메뉴 서랍 : 번호 없이. 바깥으로 나가는 두 링크는 작게, 화살표는 뒤에 */
+.drawer nav a { align-items: center; gap: 10px; }
+.drawer nav a.drawer__ext { font-family: var(--sans); font-size: 17px; font-weight: 400; color: var(--ink-2); padding: 16px 0; justify-content: space-between; }
+.drawer__ext .out, .site-foot__links svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.site-foot__links svg .f { fill: currentColor; stroke: none; }
+/* 바닥글 바로가기 : 아이콘과 이름을 함께, 누르기 좋은 크기로 */
+.site-foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 10px; }
+.site-foot__links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 15px; color: var(--ink); }
+.site-foot__links a:hover { color: var(--ink-2); }
+
+/* 문의하기 : 선물 구성 카드. 자리(용도)가 제목이고 번호는 없다 */
+.occasions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
+.occ { min-width: 0; min-height: 0; gap: 0; padding: clamp(22px, 2.6vw, 40px); }
+.occ__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.occ h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.35; }
+.occ__set { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.occ .gl { flex: none; width: clamp(72px, 8vw, 116px); margin: -6px -4px 0 0; color: var(--ink-2); opacity: .75; }
+.occ dl { margin-top: clamp(22px, 3vh, 36px); padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; row-gap: 8px; align-items: baseline; }
+.occ dd { font-size: 18px; white-space: nowrap; }
+@media (max-width: 640px) { .occasions { grid-template-columns: 1fr; } .occ .gl { width: 84px; } }
+
+/* 문의하기 : 이유와 진행 순서에도 그림 */
+.why .gl { width: 58px; color: var(--ink-2); opacity: .8; margin-bottom: 4px; }
+.flow li { padding-top: 22px; }
+.flow li::after { display: none; }
+.flow .gl { width: 54px; color: var(--ink-2); opacity: .8; margin-bottom: 6px; }
+.flow li:nth-child(2) .gl { --d: 250ms; } .flow li:nth-child(3) .gl { --d: 500ms; } .flow li:nth-child(4) .gl { --d: 750ms; } .flow li:nth-child(5) .gl { --d: 1000ms; } .flow li:nth-child(6) .gl { --d: 1250ms; }
+.why article:nth-child(2) .gl { --d: 200ms; } .why article:nth-child(3) .gl { --d: 400ms; } .why article:nth-child(4) .gl { --d: 600ms; }
+/* 모바일에서 문의 양식이 화면 밖으로 밀리지 않게 */
+.inq > * { min-width: 0; }
+.inq__side dd { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .inq { grid-template-columns: minmax(0, 1fr); } }
+/* 재료 그림을 조금 더 크고 또렷하게 */
+.mo.is-on { opacity: .46; }
+.mo__a { width: calc(var(--ys) * .56); left: calc(50% + var(--ys) * .58); top: calc(42.5% - var(--ys) * .86); }
+.mo__b { width: calc(var(--ys) * .44); left: calc(50% - var(--ys) * 1.06); top: calc(42.5% + var(--ys) * .26); }
+@media (max-width: 900px) { .mo__a { width: 26vw; left: auto; right: 3vw; top: calc(50% - var(--ys) * .62); } .mo__b { width: 22vw; left: 3vw; top: calc(50% + var(--ys) * .3); } }
+/* 키보드로 다닐 때 어디에 있는지 보이게 */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
