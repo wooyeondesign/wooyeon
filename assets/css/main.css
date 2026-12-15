@@ -934,3 +934,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mo img { width: calc(var(--ys) * 1.9); }
 /* 모바일 : 보자기가 잘리지 않도록 사진 비율대로 */
 @media (max-width: 900px) { .dress__full--b { height: auto; min-height: 0; aspect-ratio: 5 / 4; } .dress__full--b .dress__over--low { bottom: 18px; } }
+
+/* ══ 11차 ══ 재료 소묘 : 더 작고 더 옅게, 보일 듯 말 듯 */
+.mo img { width: calc(var(--ys) * 1.38); }
+.mo.is-on img { opacity: .24; }
+@media (max-width: 900px) { .mo img { width: calc(var(--ys) * 1.5); } .mo.is-on img { opacity: .2; } }
+/* 세 약속 : 그림 때문에 제목 줄이 밀리지 않게 */
+.vows h3 { padding-right: 0; }
+.vows .gl { width: clamp(44px, 3.6vw, 56px); top: clamp(20px, 3vh, 34px); }
+/* 줄바꿈 : 제목은 줄 길이를 고르게, 문단은 마지막 줄에 한 낱말만 남지 않게 */
+h1, h2, h3, .display, .pull q, .ft__name, .hero__outro p { text-wrap: balance; }
+p, li, dd, dt, small { text-wrap: pretty; }
+/* 의도한 줄 수를 넘기지 않도록 큰 제목의 크기를 폭에 맞춘다 */
+.b-hero h1 { font-size: clamp(34px, 4.5vw, 76px); }
+@media (max-width: 400px) { .display { font-size: 7vw; } .b-hero h1 { font-size: 9vw; } }
+/* 네 칸 : 제목이 한 줄이든 두 줄이든 아래 글의 시작 높이를 맞춘다 */
+@media (min-width: 901px) { .why h3 { min-height: 2.9em; } .vows h3 { min-height: 2.8em; } }
+.fcard p, .ties p, .vows p, .why p, .prose p, .notes li, .b-hero__lede, .pull__lede, .b-sec h2 + p { text-wrap: balance; }
+@media (max-width: 480px) { .gifts__name { font-size: 17px; } .gifts__list li { grid-template-columns: 26px 1fr auto; gap: 8px; } }
+@media (max-width: 400px) { .b-sec h2 { font-size: 6.5vw; } .gifts__name { font-size: 16px; } .gifts__price { font-size: 19px; } }
+
+/* ══ 12차 ══ 모바일 꼼꼼히 */
+.two > * { min-width: 0; }
+.deflist div { grid-template-columns: minmax(0, 1fr) auto; }
+.deflist dd { white-space: nowrap; }
+@media (max-width: 900px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .deflist div { font-size: 14px; gap: 12px; } .deflist dd { font-size: 16px; }
+  /* 공급가 표 : 옆으로 잘리지 않게 세트마다 한 묶음으로 */
+  .ptable { min-width: 0; display: block; } .ptable thead { display: none; } .ptable tbody, .ptable caption { display: block; }
+  .ptable tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .ptable tbody th { grid-column: 1 / -1; padding: 0 0 10px; border: 0; text-align: left; font-size: 18px; white-space: normal; }
+  .ptable td { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border: 0; font-size: 16px; text-align: right; }
+  .ptable td::before { content: attr(data-label); font-family: var(--sans); font-size: 12px; color: var(--ink-3); }
+  .ptable caption { white-space: normal; }
+  /* 문의 : 담당자 정보는 화면 폭 그대로 */
+  .inq__side, .inq__side dl { width: 100%; }
+  .inq__side dl div { grid-template-columns: 64px minmax(0, 1fr); }
+  .inq__side dd { font-size: 14px; }
+  .form__foot p, .form__note { font-size: 12.5px; }
+  /* 사진을 종이 위에 네모로 띄우지 않는다 : 화면 끝까지 */
+  .b-hero figure { margin: 28px calc(var(--gut) * -1) 0; }
+  /* 보자기 : 글자가 보자기를 가리지 않게 사진 아래로 */
+  .dress__full--b { aspect-ratio: auto; height: auto; }
+  .dress__full--b img { position: static; aspect-ratio: 5 / 4; height: auto; transform: none !important; }
+  .dress__full--b .dress__over { position: static; padding: 22px var(--gut) 8px; margin: 0; }
+  .dress__full--b .dress__over--low { color: var(--paper); bottom: auto; }
+  .dress__full--b .dress__over--low small { color: rgba(247, 245, 240, .7); }
+  .flavors__head h2 { font-size: min(5vw, 22px); }
+}
+@media (max-width: 900px) {
+  .inq__side { justify-self: stretch; max-width: none; grid-template-columns: minmax(0, 1fr); }
+  .flavors__lede { font-size: min(4.9vw, 21px); text-wrap: balance; }
+}
+.flavors__lede { text-wrap: balance; }

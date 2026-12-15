@@ -184,3 +184,11 @@
     onScroll();
   });
 })();
+
+/* 공급가 표 : 좁은 화면에서는 줄마다 카드로 풀어 보여 준다 (칸 이름을 각 칸에 붙여 둔다) */
+(() => {
+  document.querySelectorAll('.ptable').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((th) => [...th.childNodes].map((n) => n.textContent.trim()).filter(Boolean).join(' '));
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((c, i) => c.setAttribute('data-label', heads[i] || '')));
+  });
+})();
