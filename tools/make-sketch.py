@@ -168,8 +168,7 @@ pencil = ('<g class="sk-pencil" aria-hidden="true"><g transform="rotate(38)">'
           '<path d="M0 0L5.5 -15H-5.5Z" fill="#e9dcc3" stroke="#555" stroke-width=".7"/><path d="M0 0L2 -5.4H-2Z" fill="#333" stroke="none"/>'
           '<path d="M-5.5 -15H5.5V-96H-5.5Z" fill="#2a2a2a" stroke="#2a2a2a" stroke-width=".7"/><path d="M-1.6 -15V-96" stroke="#555" stroke-width="1.2"/></g></g>')
 note1 = sd(DP * .62, 6.4); note2 = fr(-W + .9, 1.5)
-notes = (f'<g class="sk-note"><path d="M{pt(note1)} L{f1(note1[0]+58)} {f1(note1[1]-64)} h36" stroke-width=".7"/><text x="{f1(note1[0]+60)}" y="{f1(note1[1]-70)}">천연 슬레이트 비늘 마감</text>'
-         '</g>')
+notes = ''
 vb = f'{VB[0]} {VB[1]} {VB[2]} {VB[3]}'
 svg = (f'<svg viewBox="{vb}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + defs
        + '<g class="sk-all" filter="url(#sk-pencil)">'
