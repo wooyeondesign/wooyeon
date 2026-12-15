@@ -766,3 +766,27 @@ body { letter-spacing: -.01em; }
 .link-arrow i, .link-arrow:hover i { width: 7px; height: 7px; background: none; }
 .link-arrow i::after { top: 0; }
 .flavors__hint i { display: none; }
+
+/* ── 6차 : 히어로는 한 화면. 스크롤을 붙잡지 않고 영상처럼 스스로 재생된다 ── */
+.hero { height: 100vh; height: 100svh; }
+.hero__stage { position: relative; }
+.hero__again { position: absolute; right: var(--gut); bottom: 3vh; font-size: 11px; color: var(--ink-3); padding: 8px 0; background: none; border: 0; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .8s var(--ease), color .3s; }
+.hero.is-done .hero__again { opacity: 1; pointer-events: auto; }
+.hero__again:hover { color: var(--ink); }
+.hero__skip { border-bottom: 0; }
+.hero.is-static .hero__again { display: none; }
+@media (max-width: 900px) { .hero { height: 100vh; height: 100svh; } }
+
+/* 건물 도면 : 연필 선. 그려지는 정도는 main.js 가 스크롤에 맞춰 정한다 */
+.sketch { color: #2e2c2a; }
+.sketch path { transition: none !important; }
+.sketch .sk-all path { stroke-dasharray: none; stroke-dashoffset: 0; }
+.sketch .sk--guide { opacity: .28; }
+.sketch .sk--body { opacity: .9; }
+.sketch .sk--open { opacity: .85; }
+.sketch .sk--hatch { opacity: .42; }
+.sketch .sk--hatch2 { opacity: .3; }
+.sketch .sk--hatch3 { opacity: .2; }
+.sketch .sk--scale { opacity: .5; }
+.sketch .sk-pencil { opacity: 0; transition: opacity .3s; }
+.sketch.is-drawn .sk-pencil { display: none; }

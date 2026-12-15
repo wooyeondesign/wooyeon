@@ -1,7 +1,7 @@
 /*
  * 서라방 — 히어로 : 상자에서 한 알씩
  *
- * 스크롤 진행도 p(0→1) 하나로 모든 것이 움직인다. 라이브러리 없음.
+ * 진행도 p(0→1) 하나로 모든 것이 움직인다. p 는 스크롤이 아니라 시간으로 흐른다(한 화면, 자동 재생). 라이브러리 없음.
  *   0 ─ P0        로고가 물러나고 상자가 열린다
  *   P0 ─ P1       일곱 맛이 차례로 : 상자 → 가운데 → 위쪽 자리
  *   P1 ─ 1        일곱 알이 한 줄로 내려앉고 맺음 문장
@@ -27,7 +27,8 @@
     rise: 0.42,                  // 구간 안에서 떠오르는 데 쓰는 비율
     exitAt: 0.8, exitLen: 0.32,  // 위쪽 자리로 물러나는 시점과 길이
     outroAt: 0.885, outroLen: 0.075,
-    smooth: 0.1,                // 낮을수록 느긋하게 따라온다
+    smooth: 0.12,               // 낮을수록 느긋하게 따라온다
+    wait: 1500, play: 21000,     // 시작 전 머무는 시간, 전체 재생 시간(ms)
   };
   const seg = (T.P1 - T.P0) / N;
 
@@ -113,20 +114,29 @@
     hero.classList.toggle('is-outro', o > 0.05);
   }
 
-  function tick() {
+  /* 스크롤이 아니라 시간으로 흐른다 : 한 화면 안에서 영상처럼 재생되고, 끝나면 일곱 알이 놓인 채로 머문다 */
+  let t0 = 0, played = 0, seen = true, last = 0;
+  function tick(now) {
     raf = 0;
+    if (!last) last = now;
+    const dt = Math.min(64, now - last); last = now;
+    if (seen && !document.hidden && played < T.wait + T.play) played += dt;
+    p = clamp((played - T.wait) / T.play);
     sp += (p - sp) * T.smooth;
     if (Math.abs(p - sp) < 0.00015) sp = p;
-    render();
-    if (sp !== p) raf = requestAnimationFrame(tick);
-  }
-
-  function onScroll() {
-    const total = hero.offsetHeight - H;
-    p = total > 0 ? clamp((scrollY - hero.offsetTop) / total) : 1;
     if (!live && p > 0) { live = true; hero.classList.add('is-live'); }
-    if (!raf) raf = requestAnimationFrame(tick);
+    render();
+    if (p < 1 || sp !== p) raf = requestAnimationFrame(tick);
+    else { last = 0; hero.classList.add('is-done'); }
   }
+  const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  const jump = (to) => { played = T.wait + T.play * to; hero.classList.remove('is-done'); if (to === 0) { sp = 0; active = -2; } go(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }, { threshold: 0.25 }).observe(hero);
+  document.addEventListener('visibilitychange', go);
+  const again = hero.querySelector('.hero__again');
+  if (again) again.addEventListener('click', () => jump(0));
+  const skip = hero.querySelector('.hero__skip');
+  if (skip) skip.addEventListener('click', (e) => { e.preventDefault(); jump(1); });
 
   if (reduce) {
     // 움직임 없이 : 일곱 알이 나란히 놓인 한 장
@@ -137,9 +147,8 @@
     return;
   }
 
-  const init = () => { measure(); onScroll(); sp = p; render(); };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', init);
+  const init = () => { measure(); render(); go(); };
+  addEventListener('resize', () => { measure(); render(); });
   addEventListener('load', init);
   init();
 })();
