@@ -817,3 +817,21 @@ body { letter-spacing: -.01em; }
 @media (max-width: 900px) { .bond__sketch { width: 62%; margin: 0 0 32px auto; } }
 /* 버튼 속 가로줄도 없앤다 */
 .btn i, .btn:hover i { display: none; }
+
+/* ── 8차 : 건물 투시도 ── 톤은 선의 굵기와 빗금의 밀도로만 */
+.sketch .sk--guide { opacity: .22; }
+.sketch .sk--scale { opacity: .46; }
+.sketch .sk--scale2 { opacity: .56; }
+.sketch .sk--tone { opacity: .34; }
+.sketch .sk--glass { opacity: .5; }
+.sketch .sk--glass2 { opacity: .26; }
+.sketch .sk--deep { opacity: .7; }
+.sketch .sk--cast { opacity: .3; }
+.sketch .sk--tree { opacity: .62; }
+.sketch .sk--hanok { opacity: .5; }
+.sketch .sk--props { opacity: .7; }
+.sketch .sk--ground { opacity: .4; }
+.sketch .sk-note { opacity: calc((var(--p, 0) - .9) * 10); }
+.sketch .sk-note text { font-family: var(--sans); font-size: 10.5px; fill: currentColor; stroke: none; opacity: .7; }
+.sketch.is-drawn .sk-note { opacity: 1; }
+.sketch .sk--crown { opacity: .28; }

@@ -157,6 +157,7 @@
       S += (P - S) * 0.09;
       if (Math.abs(P - S) < 0.0004) S = P;
       const now = S * total;
+      fig.style.setProperty('--p', S.toFixed(3));
       let tip = null;
       for (const it of items) {
         const f = clamp((now - it.t0) / it.d);
