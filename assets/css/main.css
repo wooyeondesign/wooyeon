@@ -918,3 +918,19 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media (max-width: 900px) { .mo__a { width: 26vw; left: auto; right: 3vw; top: calc(50% - var(--ys) * .62); } .mo__b { width: 22vw; left: 3vw; top: calc(50% + var(--ys) * .3); } }
 /* 키보드로 다닐 때 어디에 있는지 보이게 */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ══ 10차 ══ 재료 소묘 : 약과 뒤에 겹쳐 은은하게 */
+.mo.is-on { opacity: 1; }
+.mo img { position: absolute; left: 50%; top: 42.5%; width: calc(var(--ys) * 2.05); height: auto; max-width: none; transform: translate(-50%, -50%) scale(.94); opacity: 0; mix-blend-mode: multiply; transition: opacity 1.5s var(--ease) .15s, transform 4s var(--slow); }
+.mo.is-on img { opacity: .5; transform: translate(-50%, -50%) scale(1); }
+@media (max-width: 900px) { .mo img { top: 48%; width: calc(var(--ys) * 2.2); } .mo.is-on img { opacity: .42; } }
+/* 다시 보기 : 사라진 "건너뛰기"가 위를 덮어 눌리지 않던 것을 고친다 */
+.hero__skip { pointer-events: none; }
+.hero.is-open .hero__skip { pointer-events: auto; }
+.hero.is-outro .hero__skip, .hero.is-done .hero__skip { pointer-events: none; }
+.hero__again { z-index: 6; padding: 12px 0 12px 16px; font-size: 13px; color: var(--ink-2); }
+/* 기업 선물의 약과 그림 : 그림자 없이 약과만 */
+.bond__sketch { width: min(26vw, 370px); }
+.mo img { width: calc(var(--ys) * 1.9); }
+/* 모바일 : 보자기가 잘리지 않도록 사진 비율대로 */
+@media (max-width: 900px) { .dress__full--b { height: auto; min-height: 0; aspect-ratio: 5 / 4; } .dress__full--b .dress__over--low { bottom: 18px; } }

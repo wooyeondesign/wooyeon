@@ -70,10 +70,8 @@ gd, ol, inn = yakgwa(cx, cy, R)
 gd = [stroke((cx - R - 46, cy), (cx + R + 46, cy), 10, .5), stroke((cx, cy - R - 46), (cx, cy + R + 46), 10, .5)] + gd
 clip = (f'<defs><clipPath id="skc-yg"><path d="M{cx-R*.9} {cy+R*.15}A{R} {R} 0 0 0 {cx+R*.95} {cy+R*.1}L{cx+R*1.2} {cy+R*1.25}H{cx-R}Z"/></clipPath>'
         f'<clipPath id="skc-ygf"><ellipse cx="{cx+10}" cy="{cy+R+34}" rx="{R*1.05}" ry="20"/></clipPath>{filt(1)}</defs>')
-svg1 = ('<svg viewBox="20 20 470 460" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + clip
-        + '<g class="sk-all" filter="url(#sk-pencil1)">' + g('sk--guide', gd, .6) + g('sk--body', ol, 1.5) + g('sk--open', inn, 1.1)
-        + g('sk--hatch', [zig(cx - R, cy - R * .2, cx + R * 1.1, cy + R * 1.2, 9, .8)], .9, ' clip-path="url(#skc-yg)" mask="url(#none)"')
-        + g('sk--hatch sk--hatch2', [zig(cx - R * 1.1, cy + R + 14, cx + R * 1.2, cy + R + 54, 8, 1.4, 2)], .8, ' clip-path="url(#skc-ygf)"')
+svg1 = ('<svg viewBox="56 46 388 388" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + f'<defs>{filt(1)}</defs>'
+        + '<g class="sk-all" filter="url(#sk-pencil1)">' + g('sk--open', inn[1:8] + inn[:1], 1.1) + g('sk--body', ol, 1.5) + g('sk--open', inn[8:], 1.0)   # 가운데에서 바깥으로 : 무늬 → 안쪽 고리 → 꽃잎 → 결
         + '</g>' + PENCIL + '</svg>')
 svg1 = svg1.replace(' mask="url(#none)"', '')
 fig1 = ('<figure class="sketch sketch--light bond__sketch" data-sketch aria-label="연필로 그린 약과 한 알">\n      ' + svg1 + '\n    </figure>')

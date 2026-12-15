@@ -74,8 +74,10 @@ def svg(name, cls=''):
         body += f'<path pathLength="1" style="--k:{k}" d="{d}"/>'; k += 1
     return f'<svg class="gl gl--{name}{(" " + cls) if cls else ""}" viewBox="0 0 100 100" aria-hidden="true">{body}</svg>'
 
-MOTIF = [('jar', 'sesame'), ('choco', 'choco'), ('pumpkin', 'pumpkin'), ('salt', 'salt'), ('citrus', 'citrus'), ('leaf', 'leaf'), ('peanut', 'peanut')]
-def motifs(): return ''.join(f'<div class="mo">{svg(a, "mo__a")}{svg(b, "mo__b")}</div>' for a, b in MOTIF)
+MOTIF = ['original', 'brownie', 'pumpkin', 'salt', 'hallabong', 'matcha', 'peanut']
+def motifs():
+    """히어로의 재료 소묘 : 서라방 정물 사진을 연필 소묘로 바꾼 그림 (assets/img/motif). 떠오른 약과 뒤에 옅게 깔린다"""
+    return ''.join(f'<div class="mo"><img src="assets/img/motif/{n}.webp" alt="" loading="lazy" decoding="async"></div>' for n in MOTIF)
 
 for page in ('index.html', 'b2b.html'):
     p = os.path.join(ROOT, page); h = open(p, encoding='utf-8').read()
