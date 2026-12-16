@@ -48,11 +48,25 @@
     const rowGap = Math.min(ys * 0.6, W * 0.128);
     G = {
       boxY: box.offsetTop + box.offsetHeight * 0.585 - H / 2,   // 속상자 안쪽 한가운데
-      midY: narrow ? -H * 0.02 : -H * 0.075,
-      slotY: -H / 2 + (narrow ? 96 : Math.max(104, H * 0.14)),
+      midY: -H * 0.075, midS: 1,
+      slotY: -H / 2 + Math.max(104, H * 0.14),
       slotGap, slotScale: (slotGap * 0.95) / ys,
       rowGap, rowScale: (rowGap * 1.04) / ys, rowY: -H * 0.04,
     };
+    if (narrow) {
+      // 좁은 화면 : 위에서부터 차례로 쌓는다. 작은 약과 줄 → 글자 → 가운데 약과 → 상자. 서로 겹치지 않게 실제 높이를 잰다
+      const VIS = 0.86;                                         // 약과 그림에서 약과가 차지하는 비율 (나머지는 그림자 여백)
+      const head = 66, slotD = slotGap * 0.95 * VIS;
+      G.slotY = -H / 2 + head + slotD / 2;
+      const textTop = head + slotD + 14;
+      fts.forEach((f) => { f.style.top = textTop + 'px'; });
+      const textH = Math.max(...fts.map((f) => f.offsetHeight));
+      const top = textTop + textH + 14, bottom = box.offsetTop - 10;
+      G.midS = Math.min(1, Math.max(0.5, (bottom - top) / (ys * VIS)));
+      G.midY = (top + bottom) / 2 - H / 2;
+    } else fts.forEach((f) => { f.style.top = ''; });
+    stage.style.setProperty('--mid-y', (G.midY + H / 2) + 'px');
+    stage.style.setProperty('--mid-s', G.midS);
     slots.forEach((s, i) => { s.style.transform = `translate(${(i - (N - 1) / 2) * slotGap}px, ${G.slotY + H / 2}px)`; });
   }
 
@@ -87,7 +101,7 @@
       const rx = (i - (N - 1) / 2) * G.rowGap;
       // 상자 → 가운데
       // 속상자에 눕혀 있던 한 알이 들려 올라오며 정면을 향한다
-      let x = 0, y = lerp(G.boxY, G.midY, r), s = lerp(0.36, 1, r);
+      let x = 0, y = lerp(G.boxY, G.midY, r), s = lerp(0.36, G.midS, r);
       const flat = lerp(0.46, 1, outCubic(clamp(u / (T.rise * 0.8))));
       let rot = lerp(-28, 0, r);
       // 가운데 → 위쪽 자리

@@ -112,6 +112,7 @@ gnd = ["M0 1040 C120 1100 220 1128 338 1140", stroke((803, 1148), (1127, 1110), 
 shadow = [(338, 1137), (803, 1147), (890, 1136), (930, 1160), (700, 1200), (360, 1176)]
 
 PATH = lambda d: f'<path d="{d}"/>'
+def one(paths): return [' '.join(paths)]      # 빗금은 한 획으로 묶는다 : 화면이 매 프레임 다시 그릴 선의 수를 줄인다
 def g(cls, paths, sw, extra=''): return f'<g class="sk {cls}" stroke-width="{sw}"{extra}>' + ''.join(PATH(d) for d in paths) + '</g>'
 defs = ('<defs>'
   f'<clipPath id="skc-front"><path clip-rule="evenodd" d="{area(FR)}{area(WIN)}{area(DOOR)}{area(CAN)}{area(PLATE)}"/></clipPath>'
@@ -127,15 +128,15 @@ pencil = ('<g class="sk-pencil" aria-hidden="true"><g transform="rotate(38) scal
           '<path d="M0 0L5.5 -15H-5.5Z" fill="#e9dcc3" stroke="#555" stroke-width=".7"/><path d="M0 0L2 -5.4H-2Z" fill="#333" stroke="none"/>'
           '<path d="M-5.5 -15H5.5V-96H-5.5Z" fill="#2a2a2a" stroke="#2a2a2a" stroke-width=".7"/><path d="M-1.6 -15V-96" stroke="#555" stroke-width="1.2"/></g></g>')
 svg = ('<svg viewBox="0 150 1127 1260" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + defs
-       + '<g class="sk-all" filter="url(#sk-pencil)">'
+       + '<g class="sk-all">'
        + g('sk--guide', guides, 1.0) + g('sk--body', body, 2.5) + g('sk--open', openings, 1.9)
        + g('sk--scale', scale_f, 1.1, ' clip-path="url(#skc-front)"') + g('sk--scale', scale_l, 1.1, ' clip-path="url(#skc-left)"') + g('sk--scale sk--scale2', scale_r, 1.1, ' clip-path="url(#skc-right)"')
-       + g('sk--hatch sk--tone', hatch(RT, 8, 64, 1.4), 1.2, ' clip-path="url(#skc-right)"')
-       + g('sk--hatch sk--glass', hatch(WIN_IN, 7, 48, 1.2), 1.3, ' clip-path="url(#skc-win)"') + g('sk--hatch sk--deep', hatch(WIN, 3.6, 70, .8), 1.3, ' clip-path="url(#skc-rev)"')
-       + g('sk--hatch sk--glass', hatch(SW_IN, 5, 62, 1), 1.3, ' clip-path="url(#skc-swin)"') + g('sk--hatch sk--glass2', hatch(DOOR, 12, 48, 1.6, .25), 1.1, ' clip-path="url(#skc-door)"')
+       + g('sk--hatch sk--tone', one(hatch(RT, 8, 64, 1.4)), 1.2, ' clip-path="url(#skc-right)"')
+       + g('sk--hatch sk--glass', one(hatch(WIN_IN, 7, 48, 1.2)), 1.3, ' clip-path="url(#skc-win)"') + g('sk--hatch sk--deep', one(hatch(WIN, 3.6, 70, .8)), 1.3, ' clip-path="url(#skc-rev)"')
+       + g('sk--hatch sk--glass', one(hatch(SW_IN, 5, 62, 1)), 1.3, ' clip-path="url(#skc-swin)"') + g('sk--hatch sk--glass2', one(hatch(DOOR, 12, 48, 1.6, .25)), 1.1, ' clip-path="url(#skc-door)"')
        + g('sk--props', bench + pot, 1.7)
        + g('sk--tree', trunk + tw, 1.6) + g('sk--tree sk--crown', leaves, 1.2)
-       + g('sk--hanok', hanok, 1.5) + g('sk--ground', gnd, 1.3) + g('sk--hatch sk--cast', hatch(shadow, 9, 22, 1.6), 1.2, ' clip-path="url(#skc-shadow)"')
+       + g('sk--hanok', hanok, 1.5) + g('sk--ground', gnd, 1.3) + g('sk--hatch sk--cast', one(hatch(shadow, 9, 22, 1.6)), 1.2, ' clip-path="url(#skc-shadow)"')
        + '</g>' + pencil + '</svg>')
 fig = ('<figure class="sketch" data-sketch aria-label="비늘 모양 슬레이트로 감싼 2층 건물, 서라방 매장 정면을 연필로 그린 스케치">\n        '
        + svg + '\n        <figcaption>서라방 · 서울 종로구 서순라길 121</figcaption>\n      </figure>')

@@ -145,7 +145,7 @@
       const len = el.getTotalLength();
       const scale = el.closest('.sk--scale'), quick = scale || el.closest('.sk--hatch');
       const d = Math.pow(len, 0.55) * (quick ? (scale ? 0.5 : 1.5) : 1);
-      const it = { el, len, t0: t, d };
+      const it = { el, len, t0: t, d, f: 0 };
       t += d * (scale ? 0.35 : 0.72);
       el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
       return it;
@@ -161,8 +161,9 @@
       let tip = null;
       for (const it of items) {
         const f = clamp((now - it.t0) / it.d);
-        it.el.style.strokeDashoffset = (it.len * (1 - f)).toFixed(1);
         if (f > 0 && f < 1) tip = [it, f];
+        if (f === it.f) continue;                      // 이미 다 그렸거나 아직 차례가 아닌 선은 건드리지 않는다
+        it.f = f; it.el.style.strokeDashoffset = (it.len * (1 - f)).toFixed(1);
       }
       if (pencil) {
         if (tip && S > 0.002 && S < 0.998) {

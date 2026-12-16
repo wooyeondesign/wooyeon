@@ -988,3 +988,9 @@ p, li, dd, dt, small { text-wrap: pretty; }
   .flavors__lede { font-size: min(4.9vw, 21px); text-wrap: balance; }
 }
 .flavors__lede { text-wrap: balance; }
+
+/* ══ 13차 ══ 좁은 화면 히어로 : 재료 소묘도 가운데 약과를 따라간다 (hero.js 가 --mid-y, --mid-s 를 잰다) */
+@media (max-width: 900px) { .mo img { top: var(--mid-y, 48%); width: calc(var(--ys) * 1.5 * var(--mid-s, 1)); } }
+
+/* 연필 그림 : 그리는 동안 주변 레이아웃을 다시 계산하지 않게 가둔다 */
+.sketch { contain: layout paint; }
