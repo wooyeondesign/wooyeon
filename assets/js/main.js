@@ -16,19 +16,33 @@
     });
   });
 
-  /* 머리말 : 히어로에서는 투명, 그 뒤로는 내릴 때 숨고 올릴 때 나온다 */
+  /* 화면 높이 : 처음 열릴 때 한 번 재서 고정한다. 휴대폰은 가로세로를 돌려 너비가 바뀔 때만 다시 잰다
+     (인앱 브라우저는 스크롤하며 화면 높이를 계속 바꿔, 그대로 따라가면 내용이 위아래로 밀린다) */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let vw0 = innerWidth;
+  addEventListener('resize', () => {
+    if (!fine.matches && innerWidth === vw0) return;
+    vw0 = innerWidth; document.documentElement.style.setProperty('--vh0', innerHeight / 100 + 'px');
+  });
+
+  /* 머리말 : 히어로에서는 투명, 그 뒤로는 종이색.
+     넓은 화면에서는 내릴 때 숨고 올릴 때 나온다. 휴대폰에서는 늘 그 자리에 둔다
+     (인앱 브라우저는 주소창이 들락거리며 스크롤 방향이 흔들려, 숨김이 덜렁거린다) */
   const head = $('[data-head]');
   const hero = $('[data-hero]');
-  let lastY = scrollY;
+  const canHide = matchMedia('(min-width: 901px) and (hover: hover)');
+  let lastY = scrollY, ticking = false;
   const onScroll = () => {
+    ticking = false;
     const y = scrollY;
-    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - innerHeight * 0.5 : 40;
+    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight * 0.5 : 40;
     head.classList.toggle('is-solid', y > heroEnd);
-    head.classList.toggle('is-hidden', y > heroEnd + 200 && y > lastY + 2 && !document.body.classList.contains('menu-open'));
-    if (y < lastY - 2) head.classList.remove('is-hidden');
+    if (!canHide.matches || document.body.classList.contains('menu-open')) head.classList.remove('is-hidden');
+    else if (y > heroEnd + 200 && y > lastY + 6) head.classList.add('is-hidden');
+    else if (y < lastY - 6) head.classList.remove('is-hidden');
     lastY = y;
   };
-  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   /* 모바일 메뉴 */

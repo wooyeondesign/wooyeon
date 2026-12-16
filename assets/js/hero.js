@@ -159,12 +159,12 @@
     hero.classList.add('is-static');
     measure(); sp = p = 1; render();
     outro.style.opacity = 1;
-    addEventListener('resize', () => { measure(); render(); });
+    addEventListener('resize', () => { if (stage.clientWidth === W && Math.abs(stage.clientHeight - H) < 2) return; measure(); render(); });
     return;
   }
 
   const init = () => { measure(); render(); go(); };
-  addEventListener('resize', () => { measure(); render(); });
+  addEventListener('resize', () => { if (stage.clientWidth === W && Math.abs(stage.clientHeight - H) < 2) return; measure(); render(); });
   addEventListener('load', init);
   init();
 })();

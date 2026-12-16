@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   await Promise.all([[390, 844], [390, 700], [414, 760], [360, 640], [375, 600], [320, 568]].map(async ([w, h]) => {
-    const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('http://localhost:8765/index.html'); const seen = new Set();
+    const ctx = await b.newContext({ isMobile: true, hasTouch: true, viewport: { width: w, height: h } }); const p = await ctx.newPage(); await p.goto('http://localhost:8765/index.html'); const seen = new Set();
     for (let t = 0; t < 30; t++) {
       await p.waitForTimeout(1000);
       const r = await p.evaluate(() => {
